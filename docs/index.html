@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Catalyst: an on-device app store for iPhone and iPad</title>
-<meta name="description" content="Install and refresh apps on your iPhone or iPad with an Apple ID or your own Enterprise certificate. No computer needed.">
+<meta name="description" content="Install and refresh apps on your iPhone or iPad with an Apple ID or an Enterprise certificate. No computer needed.">
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="Catalyst">
 <meta property="og:description" content="An on-device app store for iPhone and iPad, with Apple ID and Enterprise signing.">
@@ -12,173 +12,91 @@
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="icon-rounded.png">
 <link rel="apple-touch-icon" href="icon.png">
-<style>
-:root{--ink:#f4f1fb;--dim:#a39db3;--line:#221d2e;--violet:#9a78f0;--pale:#d9ccff;color-scheme:dark}
-*{box-sizing:border-box;margin:0}
-html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:#000;color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
-a{color:var(--pale);text-underline-offset:3px;text-decoration-color:#5a4a86}
-a:hover{text-decoration-color:currentColor}
-:focus-visible{outline:2px solid var(--violet);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-header{display:flex;align-items:center;gap:28px;height:76px}
-header b{display:flex;align-items:center;gap:10px;font-size:18px;margin-right:auto}
-header img{width:30px;height:30px}
-header a{color:var(--dim);text-decoration:none;font-size:15px;padding:12px 0}
-header a:hover{color:var(--ink)}
-h1,h2{letter-spacing:-.03em;line-height:1.04;font-weight:700;text-wrap:balance}
-h1{font-size:clamp(44px,8vw,88px);max-width:11ch}
-h2{font-size:clamp(30px,4.4vw,46px)}
-section{padding:88px 0 0}
-.hero{position:relative;padding:92px 0 96px}
-.hero>*{position:relative}
-.hero .star{position:absolute;z-index:0;width:min(560px,78vw);right:-70px;top:50%;transform:translateY(-50%);pointer-events:none}
-.hero p{max-width:25em;margin:26px 0 34px;font-size:20px;color:#c7c1d6}
-.acts{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:26px;font:600 17px/1 inherit;font-family:inherit;border:1px solid #3a3050;background:#0c0912;color:var(--ink);text-decoration:none;cursor:pointer}
-.btn:hover{border-color:var(--violet)}
-.btn.go{background:var(--pale);border-color:var(--pale);color:#150b2e}
-.btn.go:hover{background:#fff;border-color:#fff}
-.meta{margin-top:18px;font-size:15px;color:var(--dim)}
-.lead{color:var(--dim);max-width:36em;margin-top:16px}
-.two{display:grid;grid-template-columns:1fr 1fr;margin-top:40px;border-top:1px solid var(--line)}
-.two>div{padding:30px 36px 6px 0}
-.two>div+div{padding-left:36px;border-left:1px solid var(--line)}
-.two h3{font-size:24px;letter-spacing:-.02em;margin-bottom:18px}
-dl div{display:flex;gap:16px;justify-content:space-between;padding:11px 0;border-top:1px solid var(--line);font-size:16px}
-dl div:first-child{border-top:0}
-dt{color:var(--dim)}dd{text-align:right}
-.note{margin-top:30px;color:var(--dim);font-size:15px;max-width:46em}
-.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:40px}
-.cols h3{font-size:17px;color:var(--violet);margin-bottom:12px}
-.cols ul{list-style:none;padding:0}
-.cols li{padding:10px 0;border-top:1px solid var(--line);font-size:16px}
-ol{list-style:none;padding:0;margin-top:40px;counter-reset:s;max-width:760px}
-ol li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;padding:22px 0;border-top:1px solid var(--line)}
-ol li::before{content:counter(s);font-size:24px;font-weight:700;color:var(--violet);line-height:1.2}
-ol h3{font-size:19px;margin-bottom:4px}
-ol p{color:var(--dim)}
-.src{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:26px}
-code{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#cfc8de;overflow-wrap:anywhere}
-.src code{flex:1 1 320px;padding:14px 18px;border:1px solid var(--line);border-radius:16px;background:#08060d}
-details{border-top:1px solid var(--line);max-width:760px}
-details:first-of-type{margin-top:36px}
-summary{cursor:pointer;padding:18px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--violet);font-weight:400;font-size:22px;line-height:1}
-details[open] summary::after{content:"\2212"}
-details p{color:var(--dim);padding:0 0 20px;max-width:40em}
-footer{margin-top:104px;padding:34px 0 60px;border-top:1px solid var(--line);color:var(--dim);font-size:15px;display:flex;flex-wrap:wrap;gap:10px 26px}
-footer span{flex:1 1 100%}
-@media(max-width:720px){
-header{gap:20px}header .opt{display:none}
-.hero{padding:8px 0 40px}.hero .star{position:static;display:block;transform:none;width:230px;margin:0 0 20px -34px}
-.hero p{font-size:18px}section{padding-top:68px}
-.two,.cols{grid-template-columns:1fr}.two>div{padding-right:0}
-.two>div+div{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:14px}
-.acts .btn{flex:1 1 100%}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<div class="wrap">
-<header>
-  <b><img src="icon-rounded.png" alt="">Catalyst</b>
-  <a class="opt" href="#signing">Signing</a>
-  <a href="#setup">Setup</a>
-  <a class="opt" href="#faq">FAQ</a>
-  <a href="https://github.com/mirazbakis/Catalyst">GitHub</a>
-</header>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="./"><img src="icon-rounded.png" alt="">Catalyst</a>
+  <nav><a href="#faq">Help</a><a href="https://github.com/mirazbakis/Catalyst">GitHub</a><a class="go" href="#get">Get</a></nav>
+</div></header>
 <main>
-<div class="hero">
-  <svg class="star" viewBox="0 0 400 400" aria-hidden="true">
-    <defs>
-      <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d9ccff"/><stop offset="1" stop-color="#7d55dc"/></linearGradient>
-      <radialGradient id="h"><stop stop-color="#4b2a94" stop-opacity=".75"/><stop offset="1" stop-color="#4b2a94" stop-opacity="0"/></radialGradient>
-    </defs>
-    <circle cx="200" cy="200" r="200" fill="url(#h)"/>
-    <path fill="url(#g)" opacity=".92" d="M200 50C205 140 260 195 350 200 260 205 205 260 200 350 195 260 140 205 50 200 140 195 195 140 200 50Z"/>
-    <path fill="#e8e0ff" d="M318 62c2 22 14 34 36 36-22 2-34 14-36 36-2-22-14-34-36-36 22-2 34-14 36-36Z"/>
-    <path fill="#8a63e6" d="M92 292c1 14 9 22 23 23-14 1-22 9-23 23-1-14-9-22-23-23 14-1 22-9 23-23Z"/>
-  </svg>
-  <h1>Sign apps your way.</h1>
-  <p>Catalyst installs and refreshes apps on your iPhone or iPad, using your Apple ID or your own Enterprise certificate. No computer needed.</p>
-  <div class="acts">
-    <a class="btn go" href="https://github.com/mirazbakis/Catalyst/releases/download/nightly/Catalyst.ipa">Download Catalyst</a>
-    <a class="btn" href="#setup">Set it up</a>
+<section class="hero">
+  <div class="wrap">
+    <h1>Your apps,<br><span>your signature.</span></h1>
+    <p class="lede">An app store that lives on your iPhone. Sign with your Apple ID or an Enterprise certificate. No computer.</p>
+    <div class="cta"><a class="btn solid" href="#get">Get Catalyst</a><a class="btn" href="#how">See how it works</a></div>
+    <div class="facts"><span>Free</span><span>Open source</span><span>iOS 15 or later</span><span id="ver">Nightly</span></div>
   </div>
-  <p class="meta" id="ver" style="font-size:15px;color:var(--dim);margin-bottom:0">Nightly build for iOS 15 and later</p>
-</div>
+  <div class="stage" aria-hidden="true">
+    <div class="phone"><img src="app-sources.jpg" alt="" width="589" height="1280"></div>
+    <div class="phone main"><img src="app-myapps.jpg" alt="" width="589" height="1280"></div>
+    <div class="phone"><img src="app-settings.jpg" alt="" width="589" height="1280"></div>
+  </div>
+</section>
 
-<section id="signing">
-  <h2>Two ways to sign</h2>
-  <p class="lead">Pick one for everything, or have Catalyst ask each time you install an app.</p>
-  <div class="two">
-    <div>
-      <h3>Apple ID</h3>
-      <dl>
-        <div><dt>You need</dt><dd>Any Apple ID, free or paid</dd></div>
-        <div><dt>Active apps</dt><dd>3 with a free account</dd></div>
-        <div><dt>Refresh</dt><dd>Every 7 days with a free account</dd></div>
-        <div><dt>In the background</dt><dd>Yes, when iOS allows it</dd></div>
-      </dl>
+<section>
+  <div class="wrap">
+    <h2>Two ways to sign.</h2>
+    <p class="lede">Pick one for everything, or have Catalyst ask each time.</p>
+    <div class="cmp"><table>
+      <thead><tr><th></th><th>Apple ID</th><th class="us">Enterprise</th></tr></thead>
+      <tbody>
+        <tr><th>You need</th><td>Any Apple ID, free or paid</td><td class="us">A .p12 and its profile</td></tr>
+        <tr><th>Active apps</th><td>3 with a free account</td><td class="us">No limit</td></tr>
+        <tr><th>Refresh</th><td>Every 7 days with a free account</td><td class="us">When the profile expires</td></tr>
+        <tr><th>Apple ID sign-in</th><td>Required</td><td class="us">Not needed</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section id="how" class="line">
+  <div class="wrap">
+    <h2>Three steps.</h2>
+    <ol class="steps">
+      <li><h3>Install Catalyst</h3><p>Use the sideloading tool you already have. It signs the IPA for you.</p></li>
+      <li><h3>Pair your device</h3><p>In Settings, open Generate Pairing File and follow the steps. No computer on iOS 27 or later.</p></li>
+      <li><h3>Turn on LocalDevVPN</h3><p>Choose a signing method, then install from Browse or from an IPA file.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="line">
+  <div class="wrap">
+    <h2>Make any app yours.</h2>
+    <div class="bento">
+      <div class="big"><h3>No weekly refresh</h3><p>Enterprise-signed apps show SIGNED instead of a countdown.</p><div class="num">0<small>refreshes a week</small></div></div>
+      <div class="big"><h3>No 3-app limit</h3><p>Install as many Enterprise-signed apps as you like.</p><div class="num">∞<small>active apps</small></div></div>
+      <div><h3>Entitlements</h3><p>Review, add or remove them before signing.</p></div>
+      <div><h3>Bundle IDs and Info.plist</h3><p>Change them for any app you install.</p></div>
+      <div><h3>Icons and App Groups</h3><p>Give an app another icon or a shared group.</p></div>
+      <div><h3>Sources and news</h3><p>Add any AltStore-format source.</p></div>
+      <div><h3>Background refresh</h3><p>Apple ID apps refresh before they expire, when iOS allows it.</p></div>
+      <div><h3>Backups and JIT</h3><p>Keep an app's data, and open emulators with JIT.</p></div>
     </div>
-    <div>
-      <h3>Enterprise</h3>
-      <dl>
-        <div><dt>You need</dt><dd>Your organization's .p12 and profile</dd></div>
-        <div><dt>Active apps</dt><dd>No limit</dd></div>
-        <div><dt>Refresh</dt><dd>When the profile expires</dd></div>
-        <div><dt>Apple ID sign-in</dt><dd>Not needed</dd></div>
-      </dl>
-    </div>
-  </div>
-  <p class="note">Catalyst doesn't include or download certificates. Import one your organization issued to you. If Apple revokes a certificate, the apps signed with it stop opening.</p>
-</section>
-
-<section id="features">
-  <h2>More than installing</h2>
-  <div class="cols">
-    <div><h3>Change an app</h3><ul>
-      <li>Edit its entitlements</li><li>Use a different bundle ID</li><li>Edit its Info.plist</li><li>Give it another icon</li><li>Assign App Groups</li></ul></div>
-    <div><h3>Find and keep apps</h3><ul>
-      <li>AltStore-format sources and news</li><li>Updates from your sources</li><li>Background refresh</li><li>Back up and restore app data</li><li>Themes</li></ul></div>
-    <div><h3>Handle the rest</h3><ul>
-      <li>Pair on the device, on iOS 27 or later</li><li>App IDs, devices and certificates</li><li>JIT through SideJITServer</li><li>Works without an App Group</li><li>Choice of anisette servers</li></ul></div>
   </div>
 </section>
 
-<section id="setup">
-  <h2>Set it up</h2>
-  <ol>
-    <li><div><h3>Install Catalyst</h3><p>Download the IPA and install it with the sideloading tool you already use. The file is unsigned, so it's signed as you install it.</p></div></li>
-    <li><div><h3>Pair your device</h3><p>In Settings › Pairing &amp; Signing › Generate Pairing File, tap Start Pairing. Then open Developer Mode in iOS Settings, tap Pair with Catalyst and enter the code.</p></div></li>
-    <li><div><h3>Turn on LocalDevVPN</h3><p>Choose a signing method, then install apps from Browse or from an IPA file.</p></div></li>
-  </ol>
-  <p class="lead">To get updates, add Catalyst's source in SideStore or AltStore.</p>
-  <div class="src">
-    <code id="src">https://raw.githubusercontent.com/mirazbakis/Catalyst/master/source.json</code>
-    <button class="btn" id="copy" type="button">Copy source</button>
+<section id="get" class="line">
+  <div class="wrap center">
+    <h2>Get Catalyst.</h2>
+    <p class="lede">Nightly build from <span id="date">the latest code</span>. The IPA is unsigned, so it's signed when you install it.</p>
+    <div class="cta"><a class="btn solid" href="https://github.com/mirazbakis/Catalyst/releases/download/nightly/Catalyst.ipa">Download IPA</a><button class="btn" id="copy" type="button">Copy source</button></div>
+    <p class="fine"><code id="src">https://raw.githubusercontent.com/mirazbakis/Catalyst/master/source.json</code></p>
   </div>
 </section>
 
-<section id="faq">
-  <h2>Questions</h2>
-  <details><summary>Is Catalyst free?</summary><p>Yes. It's open source under the AGPLv3, and anyone can read the code or build it.</p></details>
-  <details><summary>Do I need a computer?</summary><p>Not to use it. On iOS 27 or later Catalyst creates its own pairing file. Earlier versions need one made elsewhere and imported.</p></details>
-  <details><summary>Where do I get an Enterprise certificate?</summary><p>From your organization, if it's in Apple's Enterprise program. Catalyst doesn't provide any. You can use an Apple ID instead.</p></details>
-  <details><summary>Why do Apple ID apps need refreshing?</summary><p>Apple makes apps signed with a free account expire after 7 days. Catalyst signs them again before that.</p></details>
-  <details><summary>How is it related to SideStore?</summary><p>Catalyst is based on SideStore and adds Enterprise signing. It's a separate project, so report Catalyst problems on Catalyst's GitHub.</p></details>
+<section id="faq" class="line">
+  <div class="wrap">
+    <h2>Questions.</h2>
+    <div class="qa"><details><summary>Is Catalyst free?</summary><p>Yes. It's open source under the AGPLv3, and anyone can read the code or build it.</p></details><details><summary>Do I need a computer?</summary><p>Not to use it. On iOS 27 or later Catalyst creates its own pairing file. Earlier versions need one made elsewhere and imported.</p></details><details><summary>Can I use an Enterprise certificate?</summary><p>Yes. Import a .p12 and its .mobileprovision in Signing Method, and Catalyst signs your apps with it. No Apple ID needed.</p></details><details><summary>Why do Apple ID apps need refreshing?</summary><p>Apple makes apps signed with a free account expire after 7 days. Catalyst signs them again before that.</p></details><details><summary>How is it related to SideStore?</summary><p>Catalyst is based on SideStore and adds Enterprise signing. It's a separate project, so report Catalyst problems on Catalyst's GitHub.</p></details></div>
+  </div>
 </section>
 </main>
-<footer>
-  <a href="https://github.com/mirazbakis/Catalyst">Source code</a>
-  <a href="https://github.com/mirazbakis/Catalyst/releases/tag/nightly">All downloads</a>
-  <a href="https://github.com/mirazbakis/Catalyst/issues">Report a problem</a>
-  <a href="https://github.com/mirazbakis/Catalyst/blob/master/LICENSE">License</a>
-  <span>Catalyst by <a href="https://mirazbakis.com/">Miraz Bakis</a>. Based on <a href="https://github.com/SideStore/SideStore">SideStore</a>. Not affiliated with Apple or SideStore.</span>
-</footer>
-</div>
+<footer class="foot"><div class="wrap">
+  <a href="https://github.com/mirazbakis/Catalyst">Source code</a><a href="https://github.com/mirazbakis/Catalyst/releases/tag/nightly">All downloads</a><a href="https://github.com/mirazbakis/Catalyst/issues">Report a problem</a><a href="https://github.com/mirazbakis/Catalyst/blob/master/LICENSE">License</a>
+  <p>Catalyst by <a href="https://mirazbakis.com/">Miraz Bakis</a>. Based on <a href="https://github.com/SideStore/SideStore">SideStore</a>. Not affiliated with Apple or SideStore.</p>
+</div></footer>
 <script>
 const src = document.getElementById('src').textContent;
 document.getElementById('copy').addEventListener('click', async e => {
@@ -190,7 +108,8 @@ document.getElementById('copy').addEventListener('click', async e => {
 fetch(src).then(r => r.json()).then(d => {
   const v = d.apps[0].versions[0];
   const date = new Date(v.date).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
-  document.getElementById('ver').textContent = `${v.version}, ${date}, ${(v.size / 1e6).toFixed(1)} MB, iOS ${parseInt(v.minOSVersion)} and later`;
+  document.getElementById('ver').textContent = v.version;
+  document.getElementById('date').textContent = date;
 }).catch(() => {});
 </script>
 </body>
