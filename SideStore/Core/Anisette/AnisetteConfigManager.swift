@@ -130,8 +130,12 @@ public actor AnisetteConfigManager {
             return config
         }()
 
-        let resolvedClientInfo   = (udClientInfo?.isEmpty == false ? udClientInfo : fileConfig?.clientInfo) ?? AppConstants.Anisette.defaultClientInfo
-        let resolvedUserAgent    = (udUserAgent?.isEmpty == false ? udUserAgent : fileConfig?.userAgent) ?? AppConstants.Anisette.defaultUserAgent
+        let savedClientInfo      = (udClientInfo?.isEmpty == false ? udClientInfo : fileConfig?.clientInfo) ?? AppConstants.Anisette.defaultClientInfo
+        let savedUserAgent       = (udUserAgent?.isEmpty == false ? udUserAgent : fileConfig?.userAgent) ?? AppConstants.Anisette.defaultUserAgent
+        // Headers kept from an older version may still be the ones Apple turns away.
+        let isRejected           = savedClientInfo.contains(AppConstants.Anisette.rejectedClientInfoMarker)
+        let resolvedClientInfo   = isRejected ? AppConstants.Anisette.defaultClientInfo : savedClientInfo
+        let resolvedUserAgent    = isRejected ? AppConstants.Anisette.defaultUserAgent : savedUserAgent
         let resolvedDeviceID     = (udDeviceID?.isEmpty == false ? udDeviceID : fileConfig?.customDeviceID)
         let resolvedLocalUserID  = (udLocalUserID?.isEmpty == false ? udLocalUserID : fileConfig?.customLocalUserID)
         let resolvedLocale       = (udLocale?.isEmpty == false ? udLocale : fileConfig?.customLocale)
@@ -264,6 +268,25 @@ public actor AnisetteConfigManager {
         return config
     }
     
+    /// Catalyst used on-device anisette until Apple stopped accepting the identities it makes.
+    /// Switches to the servers once, unless the user had already picked them, and drops the old
+    /// identity, since a server can't use it. On-device can still be turned back on in Settings.
+    /// NOTE: needs proper testing on a device that was signed in with on-device anisette.
+    public nonisolated func migrateDefaultsIfNeeded() {
+        let ud = UserDefaults.standard
+        let key = "AnisetteConfigManager.didMigrateToServers"
+        guard !ud.bool(forKey: key) else { return }
+        ud.set(true, forKey: key)
+
+        // Registered defaults aren't stored, so nil means the user never chose.
+        let chosen = Bundle.main.bundleIdentifier
+            .flatMap { ud.persistentDomain(forName: $0) }?[#keyPath(UserDefaults.useOnDeviceAnisette)] as? Bool
+        ud.menuAnisetteURL = AppConstants.Anisette.Servers.defaultServerURL
+        guard chosen != false else { return }
+        ud.useOnDeviceAnisette = false
+        anisetteAdiBlob = nil
+    }
+
     public nonisolated func deleteConfigFile() {
         try? FileManager.default.removeItem(at: configFileURL)
     }

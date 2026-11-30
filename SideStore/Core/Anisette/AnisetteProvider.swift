@@ -58,7 +58,11 @@ enum AnisetteProvider {
                 return false
             },
             onSuccess: { successfulServer in
-                UserDefaults.standard.menuAnisetteURL = successfulServer.absoluteString
+                // A server that only stepped in doesn't replace the chosen one, unless it's a preferred one.
+                let address = successfulServer.absoluteString
+                if AppConstants.Anisette.Servers.preferred.contains(where: { $0.address == address }) || !serverUrlStrings.contains(lastServer) {
+                    UserDefaults.standard.menuAnisetteURL = address
+                }
                 debugLog("[AnisetteProvider] Successfully fetched Anisette data from \(successfulServer.absoluteString)")
             }
         )

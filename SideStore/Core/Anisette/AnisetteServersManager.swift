@@ -114,7 +114,30 @@ public actor AnisetteServersManager {
 
     public func getActiveServerURLs() -> [String] {
         let servers = loadLocalServers()
+        // Nothing synced yet: sign-in still works with the preferred ones.
+        guard !servers.isEmpty else { return AppConstants.Anisette.Servers.preferred.map(\.address) }
         return servers.filter { !$0.isHidden }.map(\.address)
+    }
+
+    /// Puts the preferred servers first and keeps the rest in order.
+    private func prioritized(_ items: [AnisetteServerItem]) -> [AnisetteServerItem] {
+        let order = AppConstants.Anisette.Servers.preferred.map(\.address)
+        let first = order.compactMap { address in items.first { $0.address == address } }
+        return first + items.filter { !order.contains($0.address) }
+    }
+
+    /// Reorders the list an older version saved, once, so later manual ordering is kept.
+    public func prioritizePreferredServersOnce() {
+        let key = "AnisetteServersManager.didPrioritizePreferred"
+        guard !isOfflineMode, !UserDefaults.standard.bool(forKey: key) else { return }
+        UserDefaults.standard.set(true, forKey: key)
+
+        var items = loadLocalServers()
+        guard !items.isEmpty else { return }
+        for server in AppConstants.Anisette.Servers.preferred where !items.contains(where: { $0.address == server.address }) {
+            items.append(AnisetteServerItem(name: server.name, address: server.address))
+        }
+        saveLocalServers(prioritized(items))
     }
 
     // MARK: - Offline File Mode State Keys
@@ -254,7 +277,7 @@ public actor AnisetteServersManager {
             inMemoryServersCache = nil
             let sourceURL = UserDefaults.standard.menuAnisetteList.isEmpty ? AnisetteServersManager.defaultSource : UserDefaults.standard.menuAnisetteList
             let remoteServers = try await fetchRemoteServers(serverSource: sourceURL)
-            let rawItems = remoteServers.map { AnisetteServerItem(name: $0.name, address: $0.address, isHidden: false) }
+            let rawItems = prioritized(remoteServers.map { AnisetteServerItem(name: $0.name, address: $0.address, isHidden: false) })
             saveLocalServers(rawItems)
             return rawItems
         }
@@ -367,6 +390,9 @@ public actor AnisetteServersManager {
         for newRemote in remainingRemote {
             mergedItems.append(AnisetteServerItem(name: newRemote.name, address: newRemote.address, isHidden: false))
         }
+
+        // A first sync has no order of the user's to keep.
+        if localItems.isEmpty { mergedItems = prioritized(mergedItems) }
 
         saveLocalServers(mergedItems)
         return mergedItems

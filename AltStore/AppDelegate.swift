@@ -139,9 +139,12 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
 //        UserDefaults.standard.setValue(true, forKey: "com.apple.CoreData.SQLDebug")
         
 
+        AnisetteConfigManager.shared.migrateDefaultsIfNeeded()
+
         // Trigger daily boot sync for Anisette servers if needed
         if !UserDefaults.standard.useOnDeviceAnisette{
             Task.detached {
+                await AnisetteServersManager.shared.prioritizePreferredServersOnce()
                 await AnisetteServersManager.shared.performDailySyncIfNeeded()
             }
         }
