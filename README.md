@@ -72,7 +72,7 @@ This is Catalyst's built-in source. Every push to `master` publishes a new **nig
 
 ## Building
 
-Requires macOS with Xcode 26.
+Requires macOS with Xcode 27.
 
 ```sh
 git clone --recurse-submodules https://github.com/mirazbakis/Catalyst.git

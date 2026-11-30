@@ -20,7 +20,7 @@ permissions:
 jobs:
   build:
     name: Build unsigned Catalyst.ipa
-    runs-on: macos-26
+    runs-on: xcode-27
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,7 +31,7 @@ jobs:
       - name: Setup Xcode
         uses: maxim-lobanov/setup-xcode@v1.6.0
         with:
-          xcode-version: "26.4"
+          xcode-version: "27.2"
 
       - name: Cache
         uses: actions/cache@v4
@@ -39,8 +39,8 @@ jobs:
           path: |
             ~/Library/Developer/Xcode/DerivedData
             ~/Library/Caches/org.swift.swiftpm
-          key: catalyst-${{ runner.os }}-${{ hashFiles('**/Package.resolved') }}
-          restore-keys: catalyst-${{ runner.os }}-
+          key: catalyst-xcode27-${{ runner.os }}-${{ hashFiles('**/Package.resolved') }}
+          restore-keys: catalyst-xcode27-${{ runner.os }}-
 
       - name: Version
         run: |
